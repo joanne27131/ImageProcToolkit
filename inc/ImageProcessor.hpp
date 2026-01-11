@@ -6,10 +6,6 @@
 #include <memory>
 #include <cstdint>
 
-/**
- * @brief 基礎影像處理類別
- * 展示封裝、記憶體管理與基礎影像結構
- */
 class ImageProcessor {
 public:
     struct ImageSize {
@@ -30,6 +26,8 @@ public:
 
     // 模擬載入假數據 (供練習用)
     void loadDummyData();
+
+    void SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput);
 
     // 取得內部緩衝區指標
     const uint8_t* getRawData() const { return data_.get(); }

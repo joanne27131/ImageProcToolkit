@@ -24,3 +24,22 @@ void ImageProcessor::convertToGrayscale(uint8_t* outputData) {
         outputData[i] = static_cast<uint8_t>((r + g + b) / 3);
     }
 }
+
+void ImageProcessor::SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput){
+    if (!edgeoutput) return;
+    int w = size_.width;
+    int h = size_.height;
+    
+    for(int y=1; y<h-1; y++){
+            for(int x=1; x<w-1; x++){
+            int gx = (grayinput[(y-1)*w + (x+1)] + 2*grayinput[y*w + (x+1)] + grayinput[(y+1)*w + (x+1)]) -
+                     (grayinput[(y-1)*w + (x-1)] + 2*grayinput[y*w + (x-1)] + grayinput[(y+1)*w + (x-1)]);
+            
+            int gy = (grayinput[(y+1)*w + (x-1)] + 2*grayinput[(y+1)*w + x] + grayinput[(y+1)*w + (x+1)]) -
+                     (grayinput[(y-1)*w + (x-1)] + 2*grayinput[(y-1)*w + x] + grayinput[(y-1)*w + (x+1)]);
+
+            int g = std::abs(gx)+std::abs(gy);
+            edgeoutput[y*w+x] = (g>255) ? 255 : (uint8_t)g;
+        }
+    }
+}
