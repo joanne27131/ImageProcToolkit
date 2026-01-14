@@ -14,17 +14,25 @@ public:
         int channels;
     };
 
-    ImageProcessor(int w, int h, int c);
-    ~ImageProcessor() = default;
+    ImageProcessor() : size_{0, 0, 0} {}
+    int getWidth() const {return size_.width;}
+    int getHeight() const {return size_.height;}
+    int getChannel() const {return size_.channels;}
+
+    // ImageProcessor(int w, int h, int c);
+    // ~ImageProcessor() = default;
 
     // 禁止拷貝 (避免意外的大量記憶體搬移)
     ImageProcessor(const ImageProcessor&) = delete;
     ImageProcessor& operator=(const ImageProcessor&) = delete;
 
-    // 基礎灰階化演算法 (Level 1)
+    bool loadFromFile(const std::string& path);
+    bool saveToFile(const std::string& path, uint8_t* data, int channels);
+
+    // 基礎灰階化演算法
     void convertToGrayscale(uint8_t* outputData);
 
-    // 模擬載入假數據 (供練習用)
+    // 模擬載入假數據
     void loadDummyData();
 
     void SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput);
@@ -36,6 +44,7 @@ public:
 private:
     ImageSize size_;
     std::unique_ptr<uint8_t[]> data_; 
+    std::vector<uint8_t> raw_data_;
 };
 
 #endif
