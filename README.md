@@ -4,13 +4,14 @@
 
 ## Item
 * Gray Scale
-* Sobel Operator
+* Sobel Operator (Edge output)
 
 ## Project structure
 ```
 
 ImageProcToolkit/
 ├── inc/
+├── res/
 ├── src/
 ├── build/
 └── CMakeLists.txt
