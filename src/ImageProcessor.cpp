@@ -47,7 +47,7 @@ void ImageProcessor::convertToGrayscale(uint8_t* outputData) {
     }
 }
 
-void ImageProcessor::SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput){
+void ImageProcessor::SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput, int thr){
     if (!edgeoutput) return;
     int w = size_.width;
     int h = size_.height;
@@ -76,7 +76,8 @@ void ImageProcessor::SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput){
                      (grayinput[y1 + (x-1)] + 2*grayinput[y1 + x] + grayinput[y1 + (x+1)]);
 
             int g = std::abs(gx)+std::abs(gy);
-            edgeoutput[y2+x] = (g>255) ? 255 : (uint8_t)g;
+            // edgeoutput[y2+x] = (g>thr) ? 255 : 0;
+            edgeoutput[y2+x] = uint8_t(g>thr)*255; // faster
         }
     }
 }

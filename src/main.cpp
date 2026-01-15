@@ -8,7 +8,9 @@ int main() {
     auto t0 = Clock::now();
 
     ImageProcessor processor;
-    if(!processor.loadFromFile("res/test.jpg")){
+    
+    // 1. Load file
+    if(!processor.loadFromFile("res/test_1.jpg")){
         std::cout << "Load file fail !" << std::endl;
         return -1;
     }
@@ -31,7 +33,7 @@ int main() {
     // 5. Sobel operate
     std::cout << "Sobel operating..." << std::endl;
     std::vector<uint8_t> edgeOutput(w * h);
-    processor.SobelOperator(grayOutput.data(), edgeOutput.data());
+    processor.SobelOperator(grayOutput.data(), edgeOutput.data(), 60);
     
     // Save file
     processor.saveToFile("output.jpg", edgeOutput.data(), 1);
