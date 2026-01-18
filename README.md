@@ -5,6 +5,7 @@
 ## Item
 * Gray Scale
 * Sobel Operator (Edge output)
+* Gaussian Blur
 
 ## Project structure
 ```
