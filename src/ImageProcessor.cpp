@@ -26,7 +26,6 @@ bool ImageProcessor::saveToFile(const std::string& path, uint8_t* data, int chan
     return stbi_write_jpg(path.c_str(), size_.width, size_.height, channels, data, 90);
 }
 
-
 void ImageProcessor::loadDummyData() {
     // 填充簡單的漸層數據
     for (int i = 0; i < size_.width * size_.height * size_.channels; ++i) {
@@ -80,4 +79,25 @@ void ImageProcessor::SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput, int 
             edgeoutput[y2+x] = uint8_t(g>thr)*255; // faster
         }
     }
+}
+
+void ImageProcessor::GaussianBlur(uint8_t* input, uint8_t* output){
+    //         1 2 1 
+    // Kernel= 2 4 2 /16
+    //         1 2 1
+    int w = size_.width;
+    int h = size_.height;
+
+    #pragma omp parallel for schedule(dynamic)
+    for (int y=1; y<h-1; y++){
+        int y1 = (y-1)*w;
+        int y2 = y*w;
+        int y3 = (y+1)*w;
+        for(int x=1; x<w-1; x++){
+            int sum = 1*input[y1 + x-1] + 2*input[y1+x] + 1*input[y1+x+1]
+            + 2*input[y2+x-1] + 4*input[y2+x] + 2*input[y2+x+1]
+            + 1*input[y3 + x-1] + 2*input[y3+x] + 1*input[y3+x+1];
+            output[y2+x] = (uint8_t)(sum/16);
+        }
+    }    
 }

@@ -37,6 +37,8 @@ public:
 
     void SobelOperator(uint8_t* grayinput, uint8_t* edgeoutput, int thr);
 
+    void GaussianBlur(uint8_t* input, uint8_t* output);
+
     // 取得內部緩衝區指標
     const uint8_t* getRawData() const { return data_.get(); }
     ImageSize getSize() const { return size_; }

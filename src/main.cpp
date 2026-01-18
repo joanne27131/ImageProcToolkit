@@ -30,10 +30,16 @@ int main() {
     processor.convertToGrayscale(grayOutput.data());
     processor.saveToFile("gray_output.jpg", grayOutput.data(), 1); //save gray img
 
+    // Gaussian Blur
+    std::cout << "Gaussian Blur..." << std::endl;
+    std::vector<uint8_t> blurOutput(w * h);
+    processor.GaussianBlur(grayOutput.data(), blurOutput.data());
+    processor.saveToFile("blur_output.jpg", blurOutput.data(), 1);
+
     // 5. Sobel operate
     std::cout << "Sobel operating..." << std::endl;
     std::vector<uint8_t> edgeOutput(w * h);
-    processor.SobelOperator(grayOutput.data(), edgeOutput.data(), 60);
+    processor.SobelOperator(blurOutput.data(), edgeOutput.data(), 50);
     
     // Save file
     processor.saveToFile("output.jpg", edgeOutput.data(), 1);
